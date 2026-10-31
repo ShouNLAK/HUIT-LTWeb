@@ -1,0 +1,40 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+@using (Html.BeginForm("Login_Check", "Account", FormMethod.Post))
+{
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="text-center mb-0 fw-bold">Đăng nhập tài khoản</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @ViewBag.Error
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold">Tên đăng nhập / Email / SĐT</label>
+                            <input type="text" class="form-control" id="username" name="username" placeholder="Nhập email hoặc số điện thoại" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold">Mật khẩu</label>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Nhập mật khẩu" required />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning w-100 fw-bold">Đăng nhập</button>
+                            <a href="@Url.Action("Product", "Home")" class="btn btn-outline-secondary w-100">Quay lại mua sắm</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
