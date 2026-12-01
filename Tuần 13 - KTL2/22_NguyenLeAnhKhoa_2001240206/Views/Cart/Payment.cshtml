@@ -1,0 +1,107 @@
+﻿@model _22_NguyenLeAnhKhoa_2001240206.Models.Cart
+
+@{
+    ViewBag.Title = "Xác nhận đặt hàng";
+    var customer = (KhachHang)ViewBag.Customer;
+}
+
+<h3 class="mb-4 fw-bold">Thông tin đặt hàng</h3>
+
+@using (Html.BeginForm("ProcessPayment", "Cart", FormMethod.Post))
+{
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-primary text-white fw-bold bg-success">
+                    Thông tin người nhận
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Họ và tên</label>
+                        <input type="text" class="form-control" value="@(customer != null ? customer.TenKH : "")" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Số điện thoại</label>
+                        <input type="text" class="form-control" value="@(customer != null ? customer.DienThoai : "")" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" class="form-control" value="@(customer != null ? customer.Email : "")" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="shippingAddress" class="form-label fw-semibold">Địa chỉ giao hàng</label>
+                        <textarea class="form-control" id="shippingAddress" name="shippingAddress" rows="3" required>@(customer != null ? customer.DiaChi : "")</textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">Phương thức thanh toán</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="COD" checked />
+                            <label class="form-check-label" for="cod">Thanh toán khi nhận hàng (COD)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="bank" value="Bank" />
+                            <label class="form-check-label" for="bank">Chuyển khoản ngân hàng</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-primary text-white fw-bold bg-success">
+                    Đơn hàng của bạn
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">SL</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (_22_NguyenLeAnhKhoa_2001240206.Models.CartItem item in Model.CartList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@item.SanPham.TenSP</div>
+                                        <small class="text-muted">@(((decimal)(item.SanPham.GiaBan ?? 0)).ToString("N0")) đ</small>
+                                    </td>
+                                    <td class="text-center">@item.SoLuong</td>
+                                    <td class="text-end fw-bold">@item.ThanhTien.ToString("N0") đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng tiền hàng:</span>
+                            <span class="fw-bold">@Model.TongThanhTien().ToString("N0") đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <span class="fw-bold">0 đ</span>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between mb-3 text-danger fs-5">
+                            <span class="fw-bold">TỔNG CỘNG:</span>
+                            <span class="fw-bold">@Model.TongThanhToan().ToString("N0") đ</span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold">
+                                Đặt hàng
+                            </button>
+                            <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-secondary">
+                                Quay lại giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,17 @@
+﻿@model List<LoaiSanPham>
+
+<div class="bg-success text-white fw-bold card-header border-0">
+    Danh mục
+</div>
+<div class="list-group list-group-flush">
+    @foreach (var item in Model)
+    {
+        string activeClass = Request["maLoai"] == item.MaLoai.ToString() ? "active" : "";
+        <a href="@Url.Action("Index", "SanPham", new { maLoai = item.MaLoai })"
+           class="list-group-item list-group-item-action @activeClass">
+            @item.TenLoai
+        </a>
+    }
+</div>
+
+

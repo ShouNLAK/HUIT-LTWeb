@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e6a53cae48f64e5e96fd5bbeae3ca2a2" Name="Diagram1">
+        <EntityTypeShape EntityType="QL_NongSanModel.ChiTietHoaDon" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.HinhAnh" Width="1.5" PointX="5.25" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.HoaDon" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.KhachHang" Width="1.5" PointX="0.75" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.LoaiSanPham" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.NhaCungCap" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.NhanVien" Width="1.5" PointX="0.75" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.SanPham" Width="1.5" PointX="3" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.TinhTrang" Width="1.5" PointX="0.75" PointY="18.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_NongSanModel.VaiTro" Width="1.5" PointX="1.5" PointY="15.875" IsExpanded="true" />
+        <AssociationConnector Association="QL_NongSanModel.FK__ChiTietHoa__MaHD__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__ChiTietHoa__MaSP__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__HinhAnh__MaSP__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__HoaDon__MaKH__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__HoaDon__MaNV__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__HoaDon__TinhTran__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__SanPham__MaLoai__3B75D760" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__SanPham__MaNCC__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_NongSanModel.FK__NhanVien__VaiTro__45F365D3" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

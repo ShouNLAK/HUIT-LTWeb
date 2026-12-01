@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+<div class="d-flex justify-content-center align-items-center py-4">
+    <div class="card border-0 shadow p-4" style="width: 100%; max-width: 420px;">
+        <h4 class="card-title text-center fw-bold text-primary mb-4 text-success">Đăng nhập</h4>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger small" role="alert">
+                @ViewBag.Error
+            </div>
+        }
+
+        @using (Html.BeginForm("Login_Check", "Account", FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required style="max-width:100%"/>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Mật khẩu</label>
+                <input type="password" class="form-control" id="password" name="password" required style="max-width:100%"/>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 fw-bold mb-3 bg-success">ĐĂNG NHẬP</button>
+
+            <p class="text-center mb-0 small">
+                Chưa có tài khoản?
+                <a href="@Url.Action("Register", "Account")" class="text-decoration-none fw-bold text-success">Đăng ký ngay</a>
+            </p>
+        }
+    </div>
+</div>
