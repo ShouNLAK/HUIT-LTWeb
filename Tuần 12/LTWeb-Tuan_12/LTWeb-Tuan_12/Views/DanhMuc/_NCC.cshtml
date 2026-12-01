@@ -1,0 +1,15 @@
+@model IEnumerable<LTWeb_Tuan_12.tblNCC>
+
+<div class="card-header border-0">
+    Nhà cung cấp
+</div>
+<div class="list-group list-group-flush">
+    @foreach (var item in Model)
+    {
+        string activeClass = Request["maNCC"] == item.MaNCC.ToString() ? "active" : "";
+        <a href="@Url.Action("Index", "SanPham", new { maNCC = item.MaNCC })"
+           class="list-group-item list-group-item-action @activeClass">
+            @item.TenNCC
+        </a>
+    }
+</div>

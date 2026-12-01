@@ -1,0 +1,94 @@
+@model LTWeb_Tuan_12.tblSanPham
+
+@{
+    ViewBag.Title = Model.TenSP;
+}
+
+<div class="card border-0 shadow-sm p-3 mb-4">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="border rounded bg-white p-2 text-center">
+                <img id="mainProductImage"
+                     src="~/Content/Images/@Model.AnhDaiDien"
+                     class="img-fluid rounded"
+                     style="max-height: 320px; object-fit: contain;"
+                     alt="@Model.TenSP" />
+            </div>
+
+            @if (Model.tblHinhAnh != null && Model.tblHinhAnh.Count > 0)
+            {
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    @foreach (var img in Model.tblHinhAnh)
+                    {
+                        <img src="~/Content/Images/@img.TenHinh"
+                             class="detail-thumb"
+                             alt="@Model.TenSP"
+                             onclick="document.getElementById('mainProductImage').src = this.src;" />
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="col-md-7">
+            <h2 class="text-primary fw-bold mb-2">@Model.TenSP</h2>
+            <h4 class="text-danger fw-bold mb-3">@String.Format("{0:N0} VNĐ", Model.GiaBan ?? 0)</h4>
+
+            <p class="text-secondary mb-3" style="line-height: 1.7;">
+                @Model.MoTaChiTiet
+            </p>
+
+            <div class="small text-muted mb-4">
+                @if (Model.tblLoaiSP != null)
+                {
+                    <div><strong>Danh mục:</strong> @Model.tblLoaiSP.TenLoai</div>
+                }
+                @if (Model.tblNCC != null)
+                {
+                    <div><strong>Nhà cung cấp:</strong> @Model.tblNCC.TenNCC</div>
+                }
+                @if (Model.SoLuongTon != null)
+                {
+                    <div><strong>Số lượng còn:</strong> @Model.SoLuongTon sản phẩm</div>
+                }
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="@Url.Action("Them", "Cart", new { id = Model.MaSP })"
+                   class="btn btn-warning fw-semibold px-4 text-dark">
+                    <i class="bi bi-cart-plus me-1"></i> Thêm vào giỏ
+                </a>
+                <a href="@Url.Action("Index", "SanPham")" class="btn btn-outline-secondary px-4">
+                    Quay lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.SanPhamLienQuan != null)
+{
+    <div class="mt-4">
+        <h4 class="fw-semibold mb-3">Sản phẩm liên quan</h4>
+        <div class="row">
+            @foreach (tblSanPham sp in ViewBag.SanPhamLienQuan)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm product-card">
+                        <a href="@Url.Action("ChiTiet", "SanPham", new { id = sp.MaSP })" class="text-decoration-none">
+                            <img src="~/Content/Images/@sp.AnhDaiDien"
+                                 class="card-img-top product-card-img" alt="@sp.TenSP" />
+                        </a>
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title fw-semibold text-dark text-truncate">@sp.TenSP</h6>
+                            <p class="text-danger fw-bold mb-3">@String.Format("{0:N0} VNĐ", sp.GiaBan ?? 0)</p>
+                            <a href="@Url.Action("ChiTiet", "SanPham", new { id = sp.MaSP })"
+                               class="btn btn-warning btn-sm w-100 mt-auto fw-semibold text-dark">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

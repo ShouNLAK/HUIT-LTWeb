@@ -1,0 +1,77 @@
+@model List<LTWeb_Tuan_12.tblSanPham>
+
+@{
+    ViewBag.Title = "Tìm kiếm nâng cao";
+    string sapXep = ViewBag.SapXep as string;
+}
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-primary text-white fw-bold">
+        Tìm kiếm nâng cao
+    </div>
+    <div class="card-body p-4">
+        @using (Html.BeginForm("TimKiemNangCao", "SanPham", FormMethod.Get))
+        {
+            <div class="mb-3">
+                <label for="keyword" class="form-label fw-semibold">Lọc theo từ khóa</label>
+                <input type="text" id="keyword" name="keyword" value="@ViewBag.Keyword"
+                       class="form-control" placeholder="Nhập từ khóa" />
+            </div>
+
+            <div class="mb-3">
+                <label for="maNCC" class="form-label fw-semibold">Lọc theo nhà cung cấp</label>
+                @Html.DropDownList("maNCC", (SelectList)ViewBag.NCC, "--Chọn nhà cung cấp--", new { @class = "form-select" })
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold d-block">Sắp xếp theo giá</label>
+                <div class="form-check mb-1">
+                    <input class="form-check-input" type="radio" name="sapXep" id="sortAsc" value="asc" @(sapXep == "asc" ? "checked" : "") />
+                    <label class="form-check-label" for="sortAsc">Tăng dần</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="sapXep" id="sortDesc" value="desc" @(sapXep == "desc" ? "checked" : "") />
+                    <label class="form-check-label" for="sortDesc">Giảm dần</label>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary px-4">Tìm</button>
+                <a href="@Url.Action("TimKiemNangCao", "SanPham")" class="btn btn-outline-secondary">Đặt lại</a>
+            </div>
+        }
+    </div>
+</div>
+
+<h5 class="fw-bold mb-3">Kết quả tìm kiếm (@Model.Count sản phẩm)</h5>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        Không tìm thấy sản phẩm nào phù hợp với điều kiện tìm kiếm.
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var sp in Model)
+        {
+            <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm product-card">
+                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = sp.MaSP })" class="text-decoration-none">
+                        <img src="~/Content/Images/@sp.AnhDaiDien"
+                             class="card-img-top product-card-img" alt="@sp.TenSP" />
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-semibold text-dark text-truncate" title="@sp.TenSP">@sp.TenSP</h6>
+                        <p class="text-danger fw-bold mb-3">@String.Format("{0:N0} VNĐ", sp.GiaBan ?? 0)</p>
+                        <a href="@Url.Action("ChiTiet", "SanPham", new { id = sp.MaSP })"
+                           class="btn btn-warning btn-sm w-100 mt-auto fw-semibold text-dark">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

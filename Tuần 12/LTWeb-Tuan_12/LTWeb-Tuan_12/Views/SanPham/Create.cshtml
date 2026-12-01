@@ -1,0 +1,78 @@
+@model LTWeb_Tuan_12.tblSanPham
+
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-warning text-dark fw-bold">
+        Nhập Thông Tin
+    </div>
+    <div class="card-body p-4">
+        @using (Html.BeginForm("CreateOnSubmit", "SanPham", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.TenSP, "Tên Sản Phẩm:", new { @class = "form-label fw-semibold" })
+                    @Html.EditorFor(model => model.TenSP, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên sản phẩm", required = "required" } })
+                    @Html.ValidationMessageFor(model => model.TenSP, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.NCC, "Nhà Cung Cấp:", new { @class = "form-label fw-semibold" })
+                    @Html.DropDownList("NCC", (SelectList)ViewBag.NCC, "-- Chọn nhà cung cấp --", new { @class = "form-select", required = "required" })
+                    @Html.ValidationMessageFor(model => model.NCC, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.GiaBan, "Đơn Giá:", new { @class = "form-label fw-semibold" })
+                    @Html.EditorFor(model => model.GiaBan, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0", placeholder = "Nhập đơn giá", required = "required" } })
+                    @Html.ValidationMessageFor(model => model.GiaBan, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.LoaiSP, "Loại Sản Phẩm:", new { @class = "form-label fw-semibold" })
+                    @Html.DropDownList("LoaiSP", (SelectList)ViewBag.LoaiSP, "-- Chọn loại sản phẩm --", new { @class = "form-select", required = "required" })
+                    @Html.ValidationMessageFor(model => model.LoaiSP, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.NamTrong, "Năm Trồng:", new { @class = "form-label fw-semibold" })
+                    @Html.EditorFor(model => model.NamTrong, new { htmlAttributes = new { @class = "form-control", type = "number", Value = DateTime.Now.Year } })
+                    @Html.ValidationMessageFor(model => model.NamTrong, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.SoLuongTon, "Số Lượng Tồn:", new { @class = "form-label fw-semibold" })
+                    @Html.EditorFor(model => model.SoLuongTon, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0", Value = "10" } })
+                    @Html.ValidationMessageFor(model => model.SoLuongTon, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    <label for="Image" class="form-label fw-semibold">Hình Đại Diện:</label>
+                    <input type="file" id="Image" name="Image" class="form-control" accept="image/*" />
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.MoTaChiTiet, "Mô Tả:", new { @class = "form-label fw-semibold" })
+                    @Html.TextAreaFor(model => model.MoTaChiTiet, new { @class = "form-control", rows = "4", placeholder = "Nhập mô tả sản phẩm..." })
+                    @Html.ValidationMessageFor(model => model.MoTaChiTiet, "", new { @class = "text-danger small" })
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <input type="submit" value="Lưu Sản Phẩm" class="btn btn-primary px-4 fw-semibold" />
+                <a href="@Url.Action("Index", "SanPham")" class="btn btn-outline-secondary px-4">
+                    Quay lại
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
